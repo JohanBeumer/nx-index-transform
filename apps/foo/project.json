@@ -1,0 +1,48 @@
+{
+  "name": "foo",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/foo/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:application",
+      "cache": true,
+      "options": {
+        "deleteOutputPath": true,
+        "outputPath": "dist/{projectRoot}",
+        "index": "{projectRoot}/src/index.html",
+        "indexHtmlTransformer": "{workspaceRoot}/libs/common/src/index-html-nonce-transform.ts",
+        "browser": "{projectRoot}/src/main.ts",
+        "serviceWorker": "{workspaceRoot}/libs/common/src/ngsw-config.json",
+        "tsConfig": "{projectRoot}/tsconfig.app.json",
+        "extractLicenses": false,
+        "optimization": false,
+        "outputHashing": "none",
+        "sourceMap": true
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "4mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "40kb",
+              "maximumError": "50kb"
+            }
+          ],
+          "extractLicenses": true,
+          "outputHashing": "all",
+          "optimization": true,
+          "sourceMap": false
+        }
+      },
+      "defaultConfiguration": "production"
+    }
+  }
+}
